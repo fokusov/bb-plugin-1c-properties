@@ -24,7 +24,6 @@ import { editorConfigSchema } from "./editor/contract.js";
 import { editorAvailable, registerEditorRoutes } from "./editor/server.js";
 import { WORKFLOW_DISABLED } from "./lib/bslflow-fields.js";
 import { shouldExposeRlmTools } from "./lib/agent-tools.js";
-import { registerReview } from "./lib/review-server.js";
 import {
   diagnosticImportSchema, isEdtAction, platformActions, platformArtifactNameSchema, platformClusterRequestSchema, platformDashboardContract, platformProfileSchema, platformRequestSchema,
   platformRunIdSchema, platformRunOptions, platformScopeSchema,
@@ -565,11 +564,6 @@ export default async function plugin(bb: BbPluginApi) {
     ].filter(Boolean).join("\n");
   }
 
-  registerReview(bb, {
-    head: (path, hostId) => host.call("reviewHead", { path }, { hostId }),
-    evidence: (path, hostId, change) => host.call("reviewEvidence", { path, change }, { hostId }),
-    files: (path, hostId, target) => host.call("reviewFiles", { path, target }, { hostId }),
-  });
 
   function dashboardEntry({ id, action, profile, kind, state, startedAt, finishedAt, revision, dirty, needsInspection, counts, artifacts }: PlatformJournalEntry) {
     return {

@@ -75,7 +75,7 @@ bb plugin install git:https://github.com/fokusov/bb-plugin-1c-properties.git@v0.
 
 Для разработки из локальной копии выполните `npm ci` и `bb plugin install .`. После правок выполните `bb plugin build .` и `bb plugin reload 1c-properties`.
 
-Проверенная версия BB на Windows — `0.50.1`, Plugin SDK — `0.6.157`. Второе мнение использует отдельный worktree с `accept-edits`. При требовании технического запрета записи кнопка и RPC блокируют запуск. Для пишущих исполнителей с отдельными окружениями используйте [видимые дочерние треды BB](docs/workflows-manual-run.md#исполнители-в-отдельных-окружениях-bb).
+Проверенная версия BB на Windows — `0.50.1`, Plugin SDK — `0.6.157`. Для пишущих исполнителей с отдельными окружениями используйте [видимые дочерние треды BB](docs/workflows-manual-run.md#исполнители-в-отдельных-окружениях-bb). Автоматические замечания по рабочему ходу доступны в плагине [Advisor](https://getbb.app/marketplace/advisor). Обязательным ревью спецификаций управляет BSL Flow.
 
 ## CLI
 

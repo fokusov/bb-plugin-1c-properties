@@ -1,6 +1,6 @@
 ---
 name: 1c-project-properties
-description: Read per-project 1C connection parameters, run Designer operations, or prepare a second-opinion handoff for a specific 1C project diff. Use when a task needs the project's infobase path, platform, dump directory, configuration dump/load, or a reviewer preview.
+description: Read per-project 1C connection parameters and run Designer operations. Use when a task needs the project's infobase path, platform, dump directory, or configuration dump or load.
 ---
 
 # Параметры 1С проекта
@@ -78,32 +78,6 @@ journal`, `platform show <id>` и `platform artifact <id> --artifact <имя>`.
   скилле `rlm-tools-bsl`.
 - `rlm_index` меняет индекс и требует пароль проекта. Не вызывай build/update
   без явной просьбы пользователя.
-
-## Второе мнение по изменению
-
-Для независимого ревью открой вкладку «Второе мнение» в исходном треде.
-Укажи задачу, начальный коммит диапазона или идентификатор локального
-изменения OpenSpec, вопрос рецензенту, провайдера и модель. Плагин проверяет
-связь треда с его рабочей копией, фиксирует текущий `HEAD` и проверяет наличие
-выбранных материалов. В вопросе указывай только данные, необходимые для ревью,
-без секретов и параметров доступа к базе.
-
-BB 0.50.1 и SDK 0.6.157 предоставляют `accept-edits`, `auto` и `full`.
-Отдельный worktree создаётся от выбранного `HEAD` после подтверждения.
-`accept-edits` разрешает запись в созданную копию. Просьба рецензенту работать
-командами чтения не заменяет `read-only`. При строгом требовании `read-only`
-сообщи об ограничении и оставь запуск заблокированным. Незакоммиченные файлы
-в отдельную копию не попадают.
-
-Для CLI доступны `bb plugin rpc inspect 1c-properties reviewStart` и RPC
-`reviewContext`, `reviewList`, `reviewEvidence`. Указывай исходный `threadId`
-и `environmentId`. `reviewStart` требует явного `isolatedWorktree: true`.
-Если ответ о запуске потерялся, сначала проверь `reviewList` у исходного треда.
-
-Открывай результат из списка обсуждений. Уточнения отправляй в тот же тред,
-чтобы сохранить историю. Для ревью по OpenSpec вкладка показывает наличие
-`review.json` в исходной копии. Допуск и актуальность доказательств определяет
-BSL Flow по настроенному маршруту.
 
 ## Очистка проекта
 

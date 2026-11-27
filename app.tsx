@@ -14,7 +14,6 @@ import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { BslFlowSettings } from "@/components/bsl-flow-settings";
 import { PlatformOperationsPanel } from "./components/platform-operations.js";
-import { ReviewPanel } from "./components/review-panel.js";
 import { ProjectReadinessCard } from "./components/project-readiness.js";
 import { cn } from "@/lib/utils";
 
@@ -1365,8 +1364,6 @@ function NavProjectsPage() {
 
 export default definePluginApp((app) => {
   registerEditor(app);
-  app.slots.experimental_tab({ context: { kind: "thread" }, availability: "action", id: "second-opinion",
-    title: "Второе мнение", icon: "MessageSquare", component: ReviewPanel });
   app.slots.settingsSection({
     id: "projects",
     title: "Параметры 1С по проектам",

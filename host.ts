@@ -2,7 +2,6 @@ import { experimental_defineHostEntry } from "@get-bb/plugin-sdk/host";
 import type { ExperimentalHostRpcContext } from "@get-bb/plugin-sdk/host";
 import { join, resolve } from "node:path";
 import { inspectSourceGit } from "./lib/source-git.js";
-import { findReviewEvidence, readReviewHead, verifyReviewSource } from "./lib/review-source.js";
 import { readPassport } from "./lib/passport.js";
 import { hostContract } from "./contract.js";
 import type { ProjectReadiness, ProjectState } from "./contract.js";
@@ -171,9 +170,6 @@ export default experimental_defineHostEntry({
         return { status: "error", detail: "Не удалось прочитать настройки тестового профиля." };
       }
     },
-    reviewHead({ path }) { return readReviewHead(path); },
-    reviewEvidence({ path, change }) { return findReviewEvidence(path, change); },
-    reviewFiles({ path, target }) { return verifyReviewSource(path, target); },
     platformProfiles({ source }) {
       return {
         profiles: readPlatformProfiles(source),

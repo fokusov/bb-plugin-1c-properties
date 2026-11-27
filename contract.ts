@@ -3,7 +3,6 @@ import { z } from "zod";
 import { editorHostMethod } from "./editor/contract.js";
 import { CONFIG_LIMIT } from "./lib/bslflow-fields.js";
 import { platformHostMethods } from "./platform-contract.js";
-import { reviewChangeId, reviewContract, reviewTarget } from "./review-contract.js";
 
 /** Connection fields stored per project. Mirrors dsh-1c-project-properties. */
 export const paramsSchema = z
@@ -279,9 +278,6 @@ export const hostContract = defineRpcContract({
     output: readinessStatus,
   },
   ...platformHostMethods,
-  reviewHead: { input: z.object({ path: z.string().min(1) }), output: z.string() },
-  reviewEvidence: { input: z.object({ path: z.string().min(1), change: reviewChangeId }), output: reviewContract.reviewEvidence.output },
-  reviewFiles: { input: z.object({ path: z.string().min(1), target: reviewTarget }), output: z.array(z.string()) },
   passport: {
     input: z.object({ path: z.string().min(1), includeStructure: z.boolean().optional() }).strict(),
     output: z.object({
